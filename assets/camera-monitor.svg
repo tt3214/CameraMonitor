@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Camera Monitor">
+  <rect width="256" height="256" rx="56" fill="#0891B2"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="42" y="74" width="120" height="108" rx="20"/>
+    <path d="M162 112l52-30v92l-52-30"/>
+  </g>
+  <circle cx="102" cy="128" r="26" fill="#FFFFFF"/>
+</svg>

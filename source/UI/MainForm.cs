@@ -30,7 +30,7 @@ namespace CameraMonitor.UI
         private bool _reading;
         private string _statusShown;
 
-        public MainForm() : base(AppName, Tool.Subtitle, 860)
+        public MainForm() : base(AppName, Tool.Subtitle, 860, true, false)
         {
             _status = NewStatusPanel();
             Root.Controls.Add(_status);
@@ -40,14 +40,14 @@ namespace CameraMonitor.UI
 
             _list = new AppListView(Theme, Font)
             {
-                Size = new Size(ContentWidth, S(300)),
+                Size = new Size(ContentWidth, S(270)),
                 Margin = new Padding(0, S(6), 0, S(6)),
                 AccessibleName = "Apps that used the " + Tool.Device,
                 ShowItemToolTips = true,
             };
             var columns = new[] { "App", "Status", "Last started", "Last stopped", "Duration", "Path or package" };
             var widths = new[] { 180, 120, 128, 128, 90, 200 };
-            for (var i = 0; i < columns.Length; i++) _list.Columns.Add(columns[i], S(widths[i]));
+            for (var i = 0; i < columns.Length; i++) _list.Columns.Add(columns[i], Px(widths[i]));
             _list.ClientSizeChanged += (s, e) => FitLastColumn();
             _list.SelectedIndexChanged += (s, e) => ShowSelected();
             Root.Controls.Add(_list);
@@ -63,7 +63,7 @@ namespace CameraMonitor.UI
             _open = SecondaryButton("Open file location", 150);
             var settings = SecondaryButton(Tool.SettingsButton, 210);
             var close = SecondaryButton("Close");
-            Root.Controls.Add(ButtonRow(close, settings, _open));
+            Root.Controls.Add(ActionRow(new[] { _open, settings }, close));
             Root.Controls.Add(FooterLabel(
                 "Version " + Version + "  \u00B7  Read-only: it shows the record Windows keeps and changes nothing. It only watches while " +
                 "it is open. Nothing is saved or sent over the internet."));
@@ -87,6 +87,7 @@ namespace CameraMonitor.UI
             CancelButton = close;
             _timer.Tick += (s, e) => Refresh(false);
             _open.Enabled = false;
+            FinishLayout();
         }
 
         protected override void OnShown(EventArgs e)
@@ -190,7 +191,7 @@ namespace CameraMonitor.UI
             if (!_list.IsHandleCreated) return;
             var used = 0;
             for (var i = 0; i < _list.Columns.Count - 1; i++) used += _list.Columns[i].Width;
-            var width = Math.Max(S(80), _list.ClientSize.Width - used - 1);
+            var width = Math.Max(Px(80), _list.ClientSize.Width - used - 1);
             var last = _list.Columns[_list.Columns.Count - 1];
             if (last.Width != width) last.Width = width;
         }

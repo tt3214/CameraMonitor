@@ -2,8 +2,8 @@
   <PropertyGroup>
     <AssemblyName>CameraMonitor</AssemblyName>
     <RootNamespace>CameraMonitor</RootNamespace>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0.0</FileVersion>
     <Product>Camera Monitor</Product>
     <Description>Shows which apps are using or recently used the webcam. Read-only.</Description>
   </PropertyGroup>

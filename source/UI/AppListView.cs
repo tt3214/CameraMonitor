@@ -8,7 +8,6 @@ namespace CameraMonitor.UI
     internal sealed class AppListView : ListView
     {
         public const int StatusColumn = 1;
-        private static readonly Color Badge = Color.FromArgb(0xB9, 0x1C, 0x1C);
         private readonly Theme _theme;
         private readonly Font _bold;
 
@@ -49,8 +48,8 @@ namespace CameraMonitor.UI
             {
                 var size = TextRenderer.MeasureText(text, _bold);
                 var box = new Rectangle(e.Bounds.X + 4, e.Bounds.Y + 1, System.Math.Min(size.Width + 8, e.Bounds.Width - 6), e.Bounds.Height - 2);
-                using (var red = new SolidBrush(Badge)) e.Graphics.FillRectangle(red, box);
-                TextRenderer.DrawText(e.Graphics, text, _bold, box, Color.White, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                using (var red = new SolidBrush(_theme.Error)) e.Graphics.FillRectangle(red, box);
+                TextRenderer.DrawText(e.Graphics, text, _bold, box, _theme.Background, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
                 return;
             }
             TextRenderer.DrawText(e.Graphics, text, Font, Rectangle.Inflate(e.Bounds, -6, 0), color, Flags);
